@@ -15,8 +15,8 @@ client.on("ready", () => console.log("Bot is online!"));
 
 client.on('messageCreate', async function(message) {
     if(message.author.bot) return; // makes sure message isn't from a bot
-    if(!message.content.startsWith(config.DISCORD_BOT.PREFIX)) return; // checks that message has the command prefix
-    if(message.channelId !== config.DISCORD_BOT.CHANNEL_ID) return;
+    if(!message.content.startsWith(process.env.DISCORD_BOT.PREFIX)) return; // checks that message has the command prefix
+    if(message.channelId !== process.env.CHANNEL_ID) return;
     // checks if the message was from the specific Nerdy Guild Channel
 
     let cmdArgs = message.content.substring(config.DISCORD_BOT.PREFIX.length).split(new RegExp(/\s+/));
