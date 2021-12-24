@@ -12,5 +12,8 @@
   "dependencies": {
     "discord.js": "^13.4.0-dev.1640088181.6bb03f2",
     "dotenv": "^10.0.0"
+  },
+  "engines": {
+    "node": "16.13.1"
   }
 }
