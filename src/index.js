@@ -4,6 +4,7 @@ const intents = new Discord.Intents(32767);
 const client = new Discord.Client({ intents });
 const fs = require("fs").promises;
 const path = require("path");
+const uri = process.env.MONGODB_URI;
 
 require('dotenv').config();
 
