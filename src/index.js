@@ -1,0 +1,61 @@
+const Discord = require("discord.js");
+const config = require("./Data/config.json");
+const intents = new Discord.Intents(32767);
+const client = new Discord.Client({ intents });
+const fs = require("fs").promises;
+const path = require("path");
+
+require('dotenv').config();
+
+client.commands = new Map();
+
+
+
+client.on("ready", () => console.log("Bot is online!"));
+
+client.on('messageCreate', async function(message) {
+    if(message.author.bot) return; // makes sure message isn't from a bot
+    if(!message.content.startsWith(config.DISCORD_BOT.PREFIX)) return; // checks that message has the command prefix
+    if(message.channelId !== config.DISCORD_BOT.CHANNEL_ID) return;
+    // checks if the message was from the specific Nerdy Guild Channel
+
+    let cmdArgs = message.content.substring(config.DISCORD_BOT.PREFIX.length).split(new RegExp(/\s+/));
+    let cmdName = cmdArgs.shift();
+    // gets command name and the following args, stored in an array, from user's message
+    
+    if(client.commands.get(cmdName)) { // checks to see if command exists
+        client.commands.get(cmdName).run(client, message, cmdArgs);
+        // if command exists, this runs command, passing in args
+
+    } else {
+        console.log('Command Doesn\'t Exist!'); 
+        // if command doesn't exist, this tells user that 
+    }
+});
+
+
+
+
+client.login(process.env.TOKEN);
+
+
+
+
+(async function registerCommands(dir = 'commands') {
+    let files = await fs.readdir(path.join(__dirname, dir));
+
+    for (let file of files) {
+        let stat = await fs.lstat(path.join(__dirname,dir,file));
+
+        if(stat.isDirectory()) {
+            registerCommands(path.join(dir,file));
+
+        } else if(file.endsWith('.js')) {
+            let cmdName = file.substring(0, file.indexOf('.js'));
+            let cmdModule = require(path.join(__dirname,dir,file));
+
+            client.commands.set(cmdName, cmdModule);
+            console.log(client.commands);
+        }
+    }
+})();

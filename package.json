@@ -1,0 +1,16 @@
+{
+  "name": "artbot2",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node ./src/index.js",
+    "dev": "nodemon ./src/index.js"
+  },
+  "author": "Parker",
+  "license": "ISC",
+  "dependencies": {
+    "discord.js": "^13.4.0-dev.1640088181.6bb03f2",
+    "dotenv": "^10.0.0"
+  }
+}
