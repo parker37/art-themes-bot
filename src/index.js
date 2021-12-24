@@ -19,7 +19,7 @@ client.on('messageCreate', async function(message) {
     if(message.channelId !== process.env.CHANNEL_ID) return;
     // checks if the message was from the specific Nerdy Guild Channel
 
-    let cmdArgs = message.content.substring(process.env.PREFIX).split(new RegExp(/\s+/));
+    let cmdArgs = message.content.substring(process.env.PREFIX.length).split(new RegExp(/\s+/));
     let cmdName = cmdArgs.shift();
     // gets command name and the following args, stored in an array, from user's message
     
