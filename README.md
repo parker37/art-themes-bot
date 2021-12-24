@@ -12,7 +12,7 @@
 - Event Prompt: Gives a group of artists a random prompt
 	- There will be a _Main_ Event Challenge, and multiple _Side_ Event Challenges for artists to do other group challenges separate from the Main Event
 - Prompt Modes: Prompts should have different modes.
-> Ex: character, scenery, objects, etc.
+	> Ex: character, scenery, objects, etc.
 - Help Menu: There will be a help menu to assist new artists with this bot dictating all the commands, their functionality, and their syntax
 
 
@@ -40,23 +40,22 @@
 		- **Fursona**: Characters will be a type of furry animal
 		- **OCs:** Artists will be asked to create a new OC from the prompt
 		- **Random Character:** Generates a random character prompt
-
-	>Themes are a WIP. More themes can and will be added.
+			> Themes are a WIP. More themes can and will be added.
 
 
 	##### 2. Description Type:
 
 	- **Normal:** Artists are give a full description to draw from
 
-	> Ex Prompt:
+		> Ex Prompt:
 
 	- **One Phrase:** Generates a one phrase prompt for the artists to draw about
 
-	> Ex:
+		> Ex:
 
 	- **Custom:** Customize what's in your prompt
 
-    > Ex:
+    	> Ex:
   
 
 	##### 3. Challenge Type
