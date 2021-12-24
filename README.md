@@ -94,3 +94,4 @@
 - events
 - myevents
 - deadlines
+- submit
