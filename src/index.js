@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+require('dotenv').config();
 const uri = process.env.MONGODB_URI;
 mongoose.connect(uri, { useNewUrlParser: true, useUnifiedTopology: true })
     .then((results) => console.log("Connected to DB"))
@@ -8,11 +9,10 @@ const Discord = require("discord.js");
 const intents = new Discord.Intents(32767);
 const client = new Discord.Client({ intents });
 
-require('dotenv').config();
-
 const fs = require("fs").promises;
 const path = require("path");
 client.commands = new Map();
+client.utils = new Map();
 
 
 
@@ -76,13 +76,12 @@ client.login(process.env.TOKEN);
             if (aliases) {
                 aliases.forEach(alias => client.commands.set(alias, cmdModule));
             }
-            
         }
     }
-    console.log(client.commands);
 })();
 
-(async function registerCommands(dir = 'utils') {
+
+(async function registerUtils(dir = 'utils') {
     let files = await fs.readdir(path.join(__dirname, dir));
 
     for (let file of files) {
@@ -93,5 +92,4 @@ client.login(process.env.TOKEN);
 
         client.utils.set(utilName, utilModule);
     }
-    console.log(client.utils);
 })();
