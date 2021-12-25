@@ -53,7 +53,7 @@ client.login(process.env.TOKEN);
     for (let file of files) {
         let stat = await fs.lstat(path.join(__dirname,dir,file));
 
-        if(stat.isDirectory()) {
+        if(stat.isDirectory() && file !== path.join(__dirname,dir,'utils')) {
             registerCommands(path.join(dir,file));
 
         } else if(file.endsWith('.js')) {
