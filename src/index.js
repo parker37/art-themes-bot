@@ -30,7 +30,7 @@ client.on('messageCreate', async function(message) {
     // gets command name and the following args, stored in an array, from user's message
     
     if(client.commands.get(cmdName)) { // checks to see if command exists
-        client.commands.get(cmdName).run(client, message, cmdArgs);
+        client.commands.get(cmdName)(client, message, cmdArgs);
         // if command exists, this runs command, passing in args
 
     } else {
@@ -60,7 +60,7 @@ client.login(process.env.TOKEN);
             let cmdName = file.substring(0, file.indexOf('.js'));
             let cmdModule = require(path.join(__dirname,dir,file));
 
-            client.commands.set(cmdName, cmdModule);
+            client.commands.set(cmdName, cmdModule.run);
 
             let { aliases } = cmdModule;
             if (aliases) {
