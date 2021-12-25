@@ -15,8 +15,8 @@ const path = require("path");
 client.commands = new Map();
 
 
-client.on("ready", () => console.log("Bot is online!"));
 
+client.on("ready", () => console.log("Bot is online!"));
 
 
 client.on('messageCreate', async function(message) {
