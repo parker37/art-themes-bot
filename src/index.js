@@ -61,7 +61,7 @@ client.login(process.env.TOKEN);
             let cmdModule = require(path.join(__dirname,dir,file));
 
             client.commands.set(cmdName, cmdModule);
-            console.log(client.commands);
         }
     }
+    console.log(client.commands);
 })();
