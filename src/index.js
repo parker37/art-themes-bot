@@ -11,12 +11,15 @@ client.commands = new Map();
 const mongoose = require("mongoose");
 const uri = process.env.MONGODB_URI;
 mongoose.connect(uri, { useNewUrlParser: true, useUnifiedTopology: true })
-    .then((results) => console.log("Connected to DB"))
+    .then((results) => {
+        console.log("Connected to DB")
+        client.on("ready", () => console.log("Bot is online!"));
+    })
     .catch((dbError) => console.log(dbError));
 
 
 
-client.on("ready", () => console.log("Bot is online!"));
+
 
 client.on('messageCreate', async function(message) {
     if(message.author.bot) return; // makes sure message isn't from a bot
