@@ -61,6 +61,12 @@ client.login(process.env.TOKEN);
             let cmdModule = require(path.join(__dirname,dir,file));
 
             client.commands.set(cmdName, cmdModule);
+
+            let { aliases } = cmdModule;
+            if (aliases.length !== 0) {
+                aliases.forEach(alias => client.commands.set(alias, cmdModule));
+            }
+            
         }
     }
     console.log(client.commands);
