@@ -18,6 +18,9 @@ client.commands = new Map();
 
 client.on("ready", () => console.log("Bot is online!"));
 
+// add code to check the DB for scheduled events
+// call end event announcement function if deadline passed
+// otherwise call wait for event function
 
 client.on('messageCreate', async function(message) {
     if(message.author.bot) return; // makes sure message isn't from a bot
@@ -38,8 +41,6 @@ client.on('messageCreate', async function(message) {
         // if command doesn't exist, this tells user that 
     }
 });
-
-
 
 
 client.login(process.env.TOKEN);
