@@ -1,6 +1,12 @@
 module.exports = {
     run: async (client, message, cmdArgs) => {
-        message.channel.send('I am the prompt command!');
+        
+        if (!cmdArgs) {
+            client.utils.newPrompt(client, message)
+        } else if (cmdArgs[0] === 'main' || cmdArgs[0] === 'side' || cmdArgs[0] === 'solo') {
+            
+        }
+        
     },
     alias: [],
     expectedArgs: '<main/side/solo>',

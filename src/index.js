@@ -54,7 +54,7 @@ client.login(process.env.TOKEN);
     for (let file of files) {
         let stat = await fs.lstat(path.join(__dirname,dir,file));
 
-        if(stat.isDirectory() && file !== path.join(__dirname,dir,'utils')) {
+        if(stat.isDirectory()) {
             registerCommands(path.join(dir,file));
 
         } else if(file.endsWith('.js')) {
@@ -71,4 +71,18 @@ client.login(process.env.TOKEN);
         }
     }
     console.log(client.commands);
+})();
+
+(async function registerCommands(dir = 'utils') {
+    let files = await fs.readdir(path.join(__dirname, dir));
+
+    for (let file of files) {
+        let stat = await fs.lstat(path.join(__dirname,dir,file));
+
+        let utilName = file.substring(0, file.indexOf('.js'));
+        let utilModule = require(path.join(__dirname,dir,file));
+
+        client.utils.set(utilName, utilModule);
+    }
+    console.log(client.utils);
 })();
