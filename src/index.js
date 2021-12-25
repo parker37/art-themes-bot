@@ -63,7 +63,7 @@ client.login(process.env.TOKEN);
             client.commands.set(cmdName, cmdModule);
 
             let { aliases } = cmdModule;
-            if (aliases.length !== 0) {
+            if (aliases) {
                 aliases.forEach(alias => client.commands.set(alias, cmdModule));
             }
             
