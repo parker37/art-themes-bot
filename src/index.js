@@ -15,6 +15,7 @@ mongoose.connect(uri, { useNewUrlParser: true, useUnifiedTopology: true })
     .catch((dbError) => console.log(dbError));
 
 
+
 client.on("ready", () => console.log("Bot is online!"));
 
 client.on('messageCreate', async function(message) {
