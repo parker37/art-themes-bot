@@ -1,3 +1,9 @@
+const mongoose = require("mongoose");
+const uri = process.env.MONGODB_URI;
+mongoose.connect(uri, { useNewUrlParser: true, useUnifiedTopology: true })
+    .then((results) => console.log("Connected to DB"))
+    .catch((dbError) => console.log(dbError));
+
 const Discord = require("discord.js");
 const intents = new Discord.Intents(32767);
 const client = new Discord.Client({ intents });
@@ -8,16 +14,8 @@ const fs = require("fs").promises;
 const path = require("path");
 client.commands = new Map();
 
-const mongoose = require("mongoose");
-const uri = process.env.MONGODB_URI;
-mongoose.connect(uri, { useNewUrlParser: true, useUnifiedTopology: true })
-    .then((results) => {
-        console.log("Connected to DB")
-        client.on("ready", () => console.log("Bot is online!"));
-    })
-    .catch((dbError) => console.log(dbError));
 
-
+client.on("ready", () => console.log("Bot is online!"));
 
 
 
