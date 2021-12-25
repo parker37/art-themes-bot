@@ -24,7 +24,8 @@ client.on("ready", () => console.log("Bot is online!"));
 
 client.on('messageCreate', async function(message) {
     if(message.author.bot) return; // makes sure message isn't from a bot
-    if(!message.content.startsWith(process.env.PREFIX)) return; // checks that message has the command prefix
+    if(!message.content.startsWith(process.env.PREFIX)) return;
+    // checks that message has the command prefix
     if(message.channelId !== process.env.CHANNEL_ID) return;
     // checks if the message was from the specific Nerdy Guild Channel
 
@@ -33,8 +34,16 @@ client.on('messageCreate', async function(message) {
     // gets command name and the following args, stored in an array, from user's message
     
     if(client.commands.get(cmdName)) { // checks to see if command exists
-        client.commands.get(cmdName)(client, message, cmdArgs);
-        // if command exists, this runs command, passing in args
+        if (client.commands.get(cmdName).minArgs <= cmdArgs.length && client.commands.get(cmdName).maxArgs >= cmdArgs.length) {
+        // checks if correct number of args were enter   
+
+            client.commands.get(cmdName).run(client, message, cmdArgs);
+            // if command exists with # of args, this runs the command, passing in args
+
+        } else {
+            console.log(`You entered the command's format wrong.\nCorrect Format: ${process.env.PREFIX}${cmdName} ${client.commands.get(cmdName).expectedArgs}`);
+            // if user doesnt have the correct # of args, this informs user of correct format
+        }
 
     } else {
         console.log('Command Doesn\'t Exist!'); 
@@ -61,7 +70,7 @@ client.login(process.env.TOKEN);
             let cmdName = file.substring(0, file.indexOf('.js'));
             let cmdModule = require(path.join(__dirname,dir,file));
 
-            client.commands.set(cmdName, cmdModule.run);
+            client.commands.set(cmdName, cmdModule);
 
             let { aliases } = cmdModule;
             if (aliases) {
