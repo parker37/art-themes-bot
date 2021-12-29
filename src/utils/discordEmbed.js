@@ -1,13 +1,15 @@
 const { MessageEmbed } = require('discord.js');
 
-module.exports = async (title, desc, fieldName, fieldValue, inline, thumbnailURL, imageURL) => {
+module.exports = async (title, desc, fields, thumbnailURL = null, imageURL = null, color = '#a600fc') => {
     const embed = new MessageEmbed()
-        .setColor('#a600fc')
+        .setColor(color)
         .setTitle(title)
         .setDescription(desc);
     
-    if (fieldName && fieldValue && inline) {
-        embed.addField(fieldName, fieldValue, inline);
+    if (fields) {
+        fields.forEach((field) => {
+            if(field) embed.addField(field.name, field.value, field.inline);
+        });
     }
 
     if (thumbnailURL) {
@@ -18,5 +20,7 @@ module.exports = async (title, desc, fieldName, fieldValue, inline, thumbnailURL
         embed.setImage(thumbnailURL);
     }
 
-    return embed;
+    const embedObj = { embeds: [embed] };
+
+    return embedObj;
 };
