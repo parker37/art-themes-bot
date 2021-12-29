@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 require('dotenv').config();
 const uri = process.env.MONGODB_URI;
 mongoose.connect(uri, { useNewUrlParser: true, useUnifiedTopology: true })
-    .then((results) => console.log("Connected to DB"))
+    .then(() => console.log("Connected to DB"))
     .catch((dbError) => console.log(dbError));
 
 const Discord = require("discord.js");
@@ -36,7 +36,6 @@ client.on('messageCreate', async function(message) {
     if(client.commands.get(cmdName)) { // checks to see if command exists
         if (client.commands.get(cmdName).minArgs <= cmdArgs.length && client.commands.get(cmdName).maxArgs >= cmdArgs.length) {
         // checks if correct number of args were enter   
-
             client.commands.get(cmdName).run(client, message, cmdArgs);
             // if command exists with # of args, this runs the command, passing in args
 
@@ -85,8 +84,6 @@ client.login(process.env.TOKEN);
     let files = await fs.readdir(path.join(__dirname, dir));
 
     for (let file of files) {
-        let stat = await fs.lstat(path.join(__dirname,dir,file));
-
         let utilName = file.substring(0, file.indexOf('.js'));
         let utilModule = require(path.join(__dirname,dir,file));
 
