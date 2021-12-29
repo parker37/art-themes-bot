@@ -137,7 +137,7 @@ module.exports = {
     },
     deadline: {
         title: 'Event Deadline',
-        desc: "Please respond with a deadline for this event:",
+        desc: "Please respond with a deadline for this event:\n*Note: All deadlines will be set at 12:00 PM EST on the date you enter.*",
         field: [{
             name: "Format:",
             value: "<MM/DD/YYYY>",
