@@ -22,9 +22,9 @@
 - Prompt Modes will be interchangeable and mix-matchable
 - List of Prompt Modes: A list of toggleable reactions to decide which options will be included for each section in the challenge, and a next reaction button to go to the next section
 	
-	##### 1a. Prompt Type:
+	##### 1a. Prompt Mode:
 
-	- **Random**: Everyone gets a random prompt from one the options below
+	- **Random**: Everyone gets a random prompt from any of the options below
 	- **Character***: Generates a character prompt for the artists to draw about
 	- **Creature**: Generates a creature prompt for the artists to draw about
 		- The creature prompt is intended for non-humanly beings
@@ -36,8 +36,8 @@
 	Asterisked Prompt Types from above will have a further specification:
 	
 	- **Character:** A list of character themes to choose from
-		- **Anime:** Character prompts will be from a specific anime
-		- **Fursona**: Characters will be a type of furry animal
+		- **Anime:** Character prompts will be from an anime
+		- **Fursona:**: Characters will be a type of furry animal
 		- **OCs:** Artists will be asked to create a new OC from the prompt
 		- **Random Character:** Generates a random character prompt
 			> Themes are a WIP. More themes can and will be added.
@@ -49,7 +49,7 @@
 
 		> Ex Prompt:
 
-	- **One Phrase:** Generates a one phrase prompt for the artists to draw about
+	- **One-Phrase:** Generates a one phrase prompt for the artists to draw about
 
 		> Ex:
 
@@ -84,7 +84,7 @@
 		- description
 		- challenge
 - prompt
-	- group
+	- main
 	- side
 	- solo
 - add
