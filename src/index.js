@@ -1,9 +1,6 @@
-const mongoose = require("mongoose");
+const { MongoClient } = require("mongodb");
+
 require('dotenv').config();
-const uri = process.env.MONGODB_URI;
-mongoose.connect(uri, { useNewUrlParser: true, useUnifiedTopology: true })
-    .then(() => console.log("Connected to DB"))
-    .catch((dbError) => console.log(dbError));
 
 const Discord = require("discord.js");
 const intents = new Discord.Intents(32767);
@@ -14,9 +11,17 @@ const path = require("path");
 client.commands = new Map();
 client.utils = new Map();
 
+const uri = process.env.MONGODB_URI;
+const mongoClient = new MongoClient(uri);
+
+mongoClient.connect().then(() => console.log("Connected to DB"))
+    .catch((dbError) => console.log(dbError + " Database error"));
 
 
-client.on("ready", () => console.log("Bot is online!"));
+
+client.on("ready", async () => {
+    console.log("Bot is online!");
+});
 
 // add code to check the DB for scheduled events
 // call end event announcement function if deadline passed
@@ -26,17 +31,17 @@ client.on('messageCreate', async function(message) {
     if(message.author.bot) return; // makes sure message isn't from a bot
     if(!message.content.startsWith(process.env.PREFIX)) return;
     // checks that message has the command prefix
-    if(message.channelId !== process.env.CHANNEL_ID) return;
+    if(message.channel.id !== process.env.TEST_CHANNEL_ID) return;
     // checks if the message was from the specific Nerdy Guild Channel
 
     let cmdArgs = message.content.substring(process.env.PREFIX.length).split(new RegExp(/\s+/));
     let cmdName = cmdArgs.shift();
     // gets command name and the following args, stored in an array, from user's message
-    
+
     if(client.commands.get(cmdName)) { // checks to see if command exists
         if (client.commands.get(cmdName).minArgs <= cmdArgs.length && client.commands.get(cmdName).maxArgs >= cmdArgs.length) {
-        // checks if correct number of args were enter   
-            client.commands.get(cmdName).run(client, message, cmdArgs);
+        // checks if correct number of args were enter
+            client.commands.get(cmdName).run(client, message, mongoClient, cmdArgs);
             // if command exists with # of args, this runs the command, passing in args
 
         } else {
@@ -45,8 +50,8 @@ client.on('messageCreate', async function(message) {
         }
 
     } else {
-        console.log('Command Doesn\'t Exist!'); 
-        // if command doesn't exist, this tells user that 
+        console.log('Command Doesn\'t Exist!');
+        // if command doesn't exist, this tells user that
     }
 });
 
