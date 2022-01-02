@@ -1,6 +1,4 @@
-const scheduleEvent = require('../models/event');
 const eventDets = require('../Data/promptInfo.js');
-const mongoose = require('mongoose');
 const momentTimezone = require('moment-timezone');
 
 let eventType;
@@ -12,10 +10,11 @@ let eventDetails = {
     chalType: '',
     dlCheck: '',
     deadline: '',
-};
-let dateCreated;
-//declaration of variables to be stored in the event schedule model DB
-
+    dateCreated: '',
+    artists: []
+}
+//declaration of variables to be stored in the eventDB
+let promptMsgs = [];
 
 
 async function getPromptDet(client, message, prmt) {
@@ -74,7 +73,7 @@ async function getPromptDet(client, message, prmt) {
     });
 
     if (emoji) {
-    // checks the returned value of emoji from line 47
+    // checks the returned value of emoji from line 69
 
         emoji = await reaction.at(0).emoji.name;
         // if true take that emoji name in
@@ -85,13 +84,20 @@ async function getPromptDet(client, message, prmt) {
 
         let prmtField = [prmt.field[emojiIndex]];
         if (prmt === eventDets.prmtConfirm) {
+            prmt.field[prmt.field.length - 1].value += ' *at 12 pm EST*';
             prmtField = prmt.field;
+
+            promptMsgs.forEach((oldMsg) => {
+                oldMsg.delete();
+            })
         }
 
         embed = await client.utils.get('discordEmbed')(prmt.title, msgDesc, prmtField, null, null);
 
-        message.channel.send(embed);
+        let finalMsg = await message.channel.send(embed);
         // tells the user what they chose
+        if (prmt !== eventDets.prmtConfirm) promptMsgs.push(finalMsg);
+
         return [emoji,emojiIndex];
         // returns the name of the emoji
 
@@ -110,11 +116,12 @@ async function getPromptDet(client, message, prmt) {
 
 async function getReplyMsg(client, message, prmt, retry=null) {
 
+    let replyMsg;
     if(!retry) {
         let replyMsgEmbed = await client.utils.get('discordEmbed')(prmt.title, prmt.desc, prmt.field)
         .catch(() => console.log("Can't create msg reply embed"));
 
-        let replyMsg = await message.channel.send(replyMsgEmbed)
+        replyMsg = await message.channel.send(replyMsgEmbed)
         .catch(() => console.log("Can't send msg reply embed message"));
     }
 
@@ -170,13 +177,16 @@ async function getReplyMsg(client, message, prmt, retry=null) {
         }
     }
 
-    await replyCollection.first().react('✔️'); //
-    return await replyCollection.first().content; //
+    promptMsgs.push(replyCollection.first());
+    promptMsgs.push(replyMsg);
+    await replyCollection.first().react('✔️');
+    return await replyCollection.first().content;
 }
 
 
 module.exports = {
-    run: async (client, message, cmdArgs) => {
+    run: async (client, message, mongoClient, cmdArgs) => {
+
         eventDets.prmtConfirm.field= [];
         if (cmdArgs.length !== 0) {
             switch(cmdArgs[0]) {
@@ -307,34 +317,24 @@ module.exports = {
 
         }
 
-        console.log(eventDetails);
-        let { eventName, deadline } = eventDetails;
-        delete eventDetails.eventName;
-        delete eventDetails.deadline;
+
+        let { artists } = eventDetails;
         delete eventDetails.dlCheck;
 
-        let hour = new Date().getHours();
+        let hour = new Date().getHours(); // fix hours 00:23
         let time = hour >= 12? 'PM' : 'AM';
         hour -= hour > 12? 12 : 0;
 
-        dateCreated = `${Date().substring(4,15)} ${hour}:${new Date().getMinutes()} ${time} EST`;
-        console.log(dateCreated);
+        eventDetails.dateCreated = `${Date().substring(4,15)} ${hour}:${new Date().getMinutes()} ${time} EST`;
 
-        /*
-        if (cmdArgs[0] === 'main' || cmdArgs[0] === 'side') {
-            await new scheduleEvent({
-                eventName,  // Check
-                eventType, // Check
-                eventDetails, // Check
-                deadline, // Check
-                dateCreated, // Check
-                createdBy: message.author.id
-            }).save();
-        }
-        */
+        artists.unshift(message.author.id);
+        console.log(eventDetails);
+
+        client.utils.get('newEvent')(client, message, eventDetails, mongoClient);
+
 
     },
-    aliases: [],
+    aliases: ['p'],
     expectedArgs: '<main/side/solo>',
     minArgs: 0,
     maxArgs: 1
