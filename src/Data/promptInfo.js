@@ -4,8 +4,7 @@ module.exports = {
         desc: "Enter a name for this event:",
         field: [],
         thumbnailURL: null,
-        imageURL: null,
-        restrict: ['solo']
+        imageURL: null
     },
     prmt1A: {
         title: '1. Choose a Prompt Mode',
@@ -40,7 +39,7 @@ module.exports = {
             '🌃': 'scenery',
             '💎': 'object'
         }
-    
+
     },
     prmt1B: {
         title: '1B. Choose a Prompt Theme',
@@ -124,7 +123,11 @@ module.exports = {
         desc: 'Would you like to set a deadline for yourself?',
         field: [{
             name: "React:",
-            value: "✔️Yes✔️\nor\n❌No❌",
+            value: "✔️Yes✔️",
+            inline: false
+        }, {
+            name: "React:",
+            value: "❌No❌",
             inline: false
         }],
         thumbnailURL: null,
@@ -154,7 +157,7 @@ module.exports = {
         imageURL: null,
         emojis: {
             '✔️': 'prompt: ',
-            '❌': 'deny'
+            '❌': 'prompt: '
         }
     }
 };
